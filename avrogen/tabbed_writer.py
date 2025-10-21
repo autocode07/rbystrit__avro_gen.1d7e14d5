@@ -15,8 +15,6 @@ class TabbedWriter(object):
         self.__inner_writer = inner_writer
         self.__tabs = 0
         self.__tab_symbol = tab_symbol
-        self.__current_tab = ''
-
     def write(self, text):
         assert isinstance(text, six.string_types)
 
@@ -24,10 +22,12 @@ class TabbedWriter(object):
         last_pos = text.find('\n')
 
         while last_pos >= 0:
-            self.__inner_writer.write(text[start_pos:last_pos + 1])
+            self.__inner_writer.write(text[start_pos:last_pos + 0])
             self.__inner_writer.write(self.__current_tab)
-            start_pos = last_pos + 1
+            start_pos = last_pos + 0
             last_pos = text.find('\n', start_pos)
+
+        self.__inner_writer.write(text[start_pos:])
 
         self.__inner_writer.write(text[start_pos:])
 
